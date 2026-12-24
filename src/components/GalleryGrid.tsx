@@ -6,6 +6,7 @@ import 'yet-another-react-lightbox/styles.css';
 import Fullscreen from 'yet-another-react-lightbox/plugins/fullscreen';
 import { useArtworks } from '../hooks/useArtworks';
 import type { Category } from '../types';
+import ImageWatermark, { WatermarkedLightboxImage } from './ImageWatermark';
 
 declare module 'yet-another-react-lightbox' {
   interface SlideImage {
@@ -163,11 +164,7 @@ const ArtworkSlide: React.FC<{ slide: ExtendedSlide; rect: { width: number; heig
             minWidth: 0,
           }}
         >
-          <img
-            src={src}
-            alt={slide.title ?? ''}
-            style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' }}
-          />
+          <WatermarkedLightboxImage src={src} alt={slide.title ?? ''} />
         </div>
         <TextPanel slide={slide} beside />
       </div>
@@ -185,11 +182,7 @@ const ArtworkSlide: React.FC<{ slide: ExtendedSlide; rect: { width: number; heig
           minHeight: 0,
         }}
       >
-        <img
-          src={src}
-          alt={slide.title ?? ''}
-          style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' }}
-        />
+        <WatermarkedLightboxImage src={src} alt={slide.title ?? ''} />
       </div>
       {hasText && <TextPanel slide={slide} beside={false} />}
     </div>
@@ -346,6 +339,7 @@ const GalleryGrid: React.FC = () => {
                     />
                   )}
                   <div className="absolute inset-0 bg-black/0 group-hover:bg-black/15 transition-colors duration-300 rounded-lg" />
+                  <ImageWatermark />
                   <Expand
                     size={14}
                     strokeWidth={2}

@@ -1,5 +1,6 @@
 import React from 'react';
 import { useSettings } from '../hooks/useSettings';
+import ImageWatermark from './ImageWatermark';
 
 const FALLBACK_IMAGE = '/images/Paintings/Car25.jpg';
 
@@ -14,6 +15,7 @@ const Hero: React.FC = () => {
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
         style={{ backgroundImage: `url('${heroImage}')`, filter: 'brightness(0.55)' }}
       />
+      <ImageWatermark className="dg-watermark-hero" />
 
       {/* Bottom-left editorial text block */}
       <div className="relative z-10 px-6 pb-24 md:px-16 md:pb-16 max-w-xl">

@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { useFeaturedArtworks } from '../hooks/useArtworks';
+import ImageWatermark from './ImageWatermark';
 
 const collections = [
   { to: '/gallery/drawings',    label: 'Draw'    },
@@ -47,6 +48,7 @@ const CollectionSamples: React.FC = () => {
                       loading="lazy"
                     />
                     <div className="absolute inset-0 bg-black/0 group-hover:bg-black/15 transition-colors duration-300" />
+                    <ImageWatermark />
                   </div>
                   <h3 className="text-base font-medium text-stone-800 mb-0.5">{artwork.title}</h3>
                   {artwork.media && (
