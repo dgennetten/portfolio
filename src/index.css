@@ -1,3 +1,44 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Subtle DG watermark on content images. Sized from the image box. */
+.dg-watermark {
+  position: absolute;
+  top: max(6px, 2.5%);
+  left: max(6px, 2.5%);
+  width: clamp(18px, 8%, 52px);
+  height: clamp(18px, 8%, 52px);
+  pointer-events: none;
+  opacity: 0.4;
+  background-color: #fff;
+  -webkit-mask: url('/dg-logo.svg') center / contain no-repeat;
+  mask: url('/dg-logo.svg') center / contain no-repeat;
+  filter:
+    drop-shadow(0 0 0.6px rgba(0, 0, 0, 0.8))
+    drop-shadow(0 1px 2px rgba(0, 0, 0, 0.45));
+  z-index: 2;
+}
+
+/* Lightbox frame matches the image box; the mark is placed on the painted area. */
+.dg-lightbox-frame {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  line-height: 0;
+}
+
+.dg-lightbox-frame img {
+  display: block;
+}
+
+/* Hero sits under the fixed header, so drop the mark onto the photo. */
+.dg-watermark-hero {
+  top: calc(3.75rem + max(6px, 2%));
+  left: max(10px, 2%);
+}
